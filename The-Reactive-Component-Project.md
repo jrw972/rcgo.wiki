@@ -36,8 +36,8 @@ Transformational programs and the thread model assume (or try really hard to pre
 When writing transformational programs, we don't worry about another agent modifying storage which means there is no need to worry about things like atomicity.
 The tasks of input and output are under the control of the thread so we don't worry about asynchronously receiving input, etc.
 
-
 While concurrency is not intrinsic to transformational programs, it may be utilized to increase performance.
+
 
 
 When writing a transformational program, there are number of strong assumptions
