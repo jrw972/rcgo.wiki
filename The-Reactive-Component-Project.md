@@ -1,6 +1,25 @@
 The Reactive Component Project is an attempt to reduce the accidental complexity associated with developing 
 reactive programs by adopting a new fundamental unit of computation:  the reactive component.
 
+There are two kinds of programs: transformational programs and reactive programs.
+A transformational program transforms a finite input into a finite output in a finite amount of time.
+A compiler is a classic example of a transformational program as it reads in a source file, applies a number of checks and transformations, and writes an object file.
+A reactive program is one that "has ongoing interactions with its environment."
+Web browsers, web servers, databases, operating systems kernels, and embedded software are all reactive.
+
+Reactive programs have three characteristics that set them apart from transformational programs.
+1. Concurrency - Reactive programs recognize that there are other processes in the environment.
+Similarly, a single reactive program may be performing a variety of tasks that overlap in time. 
+2. Asynchrony - Reactive programs execute at their own speed and there is no global clock to synchronize the execution of all programs in the environment.
+3. Non-determinism - The order of events in a reactive system does not have a fixed order.
+
+Existing approaches to writing reactive programs are based on augmentations of the thread model that is used for transformational programs.
+A thread is a program, a program counter, and storage.
+The machine executes the instruction indicated by the program counter and then updates the program counter based on the control flow specified in the instruction.
+The is how modern processors work.  This is the model made available by modern operating systems.  This is the model behind major programming languages like C, C++, and Java.
+
+
+
 # The Thread Model
 
 The current fundamental unit of computation is the thread.
