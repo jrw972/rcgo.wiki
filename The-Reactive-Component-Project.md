@@ -18,7 +18,26 @@ A thread is a program, a program counter, and storage.
 The machine executes the instruction indicated by the program counter and then updates the program counter based on the control flow specified in the instruction.
 The is how modern processors work.  This is the model made available by modern operating systems.  This is the model behind major programming languages like C, C++, and Java.
 
+Concurrency is introduced by having multiple threads.
+The thread may be in the same address space or another address space (process) which may reside on another machine.
+Threads in the same address space typically communicate via shared memory which necessitates the introduction of atomicity primitives, e.g., mutexes and semaphores, that allow threads to coordinate reads and writes.
+Threads in different address spaces communicate via I/O through the operating system.
+Threads that want to communicate with a number of other threads in a timely fashion typically use something like select or poll and non-blocking I/O.
+In the thread model, asynchrony is represented by interrupts at the physical level and signals at the process level.
+Conventional wisdom says that if you are going to process a signal, it should do something extremely simple like setting a flag that will get checked later because the program could be in any state when the signal is received.
+Thus, most developers avoid signals when possible.
+Instead, asynchrony is buffered by the operating system and threads are expected to poll for external events.
+To handle non-determinism, a thread must anticipate every possible sequence of events.
 
+Using these adaptations to the thread model for reactive programs is tedious and error prone.
+Embedding a call to lock or
+
+
+While these adaptations "get the job done" (most of the time),It is my opinion that the adaptations made to the thread model for reactive programs lead to 
+
+
+
+This often leads to subtle sequencing err 
 
 # The Thread Model
 
@@ -54,87 +73,8 @@ The entire program can be tested by comparing expected outputs to actual outputs
 Transformational programs and the thread model assume (or try really hard to preserve the illusion) that there is only one thread of control.
 When writing transformational programs, we don't worry about another agent modifying storage which means there is no need to worry about things like atomicity.
 The tasks of input and output are under the control of the thread so we don't worry about asynchronously receiving input, etc.
-
-While concurrency is not intrinsic to transformational programs, it may be utilized to increase performance.
-
-
-
-When writing a transformational program, there are number of strong assumptions
-
-
-
-
-Notice the strong correspondence to 
-expose physical processors The fundamental units of computation made available by operating systems are processes and/or threads which also match 
-
-
-
-# A Tale of Two Programs
-
-Suppose you (a programmer) are given the task of writing a program that takes a file (or group of files) as input, performs some kind of processing, and then writes a file (or group of files) as output.
-As observed by Wirth, your program will consist of algorithms and data structures.
-Regardless of the paradigm you choose (procedural, functional, object-oriented, etc.), you will encode algorithms using functions/methods and then call them in the appropriate place to achieve the desired effect.
-
-As a programmer you have two principle concerns:  correctness and efficiency.
-Since your program doesn't run on a space shuttle, you will demonstrate correctness through informal techniques such as regression testing, unit testing, etc.
-In fact, you can test every function/method because there are no threads, timers, etc. with which to contend.
-Efficiency comes through 
-
-
-
-To understand 
-
-A reactive program is "one that has ongoing interactions with its environment."
-Web browsers, web servers, databases, smart phone apps, operating system kernels, and embedded software are all examples of reactive programs.
-Reactive programs have certain characteristics that make them difficult to develop.
-
-
-In general, reactive programs are difficult to write
-
-
-# Transformational Programs
-
-A transformational program is one that transforms a finite input into a finite output in a finite number of steps.
-A compiler is a transformational program; it reads a source file, performs some transformations, and writes an object file.
-The very first computer programs were transformational programs and the very first computers were designed to run transformational programs.
-Thus, we (programmers) have been writing transformational programs for over 60 years and I would argue that we've become rather good at it.
-
-
-
-The first computers were designed to 
-
-# What are reactive programs and why are they difficult to develop?
-
-A reactive programs is defined by "ongoing interactions with its environment."
-Common examples of reactive programs include web browsers and clients, databases, operating system kernels, smart phone apps, and embedded software.
-To understand the difficulties associated with developing reactive programs, it is instructive to consider another class of programs called transformational programs.
-
-A transformational programs transforms a finite input into a finite output in a finite number of steps.
-A compiler is a classic example of a transformational programs:  it reads a source file, it applies a number of transformations to the source the source file, and finally writes an object file.
-
-
-
-# Manifesto
-
-1. **There are two kinds of programs: transformational programs and reactive programs.**
-
-Transformational programs transform a finite input into a finite output in a finite number of steps.
-A compiler is a practical example of a transformational program since it transforms a source file into an object file.
-Reactive programs are characterized by ongoing interactions with their environment.
-Operating system kernels, databases, web servers, smart phone apps, and all embedded programs are examples of reactive programs.
-
-Calls (functions/methods) are the primary means of composition as they allow complex transformations to be constructed from simpler transformations.
-When writing a transformational program, one assumes that the thread performing the computation is the only agent in the system.
-
-
-2. **The thread model pervades the computing infrastructure.**
-3. **Adopting the thread model for reactive programs leads to systemic problems.**
-4. **A different fundamental model is needed for reactive programs.**
-
-# Reactive Components
-
-1. The model used to develop reactive programs should be based on principled composition.
-2. The model used to develop reactive programs must be encoded in a programming language.
+Similarly, non-determinism is absent unless it is introduced through random numbers.
+Transformational programs may used techniques from reactive programs (like multiple threads) but this is an optimization and not fundamental to the correctness of the program.
 
 # Vision
 
